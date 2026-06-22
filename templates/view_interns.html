@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+View Interns
+{% endblock %}
+
+{% block content %}
+
+<h2>Registered Interns</h2>
+
+<table border="1">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Domain</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+{% for intern in interns %}
+
+<tr>
+
+<td>{{ intern[0] }}</td>
+
+<td>{{ intern[1] }}</td>
+
+<td>{{ intern[2] }}</td>
+
+<td>{{ intern[3] }}</td>
+
+<td>
+
+<a href="/edit/{{ intern[0] }}">
+
+Edit
+
+</a>
+
+</td>
+
+<td>
+
+<a href="/delete/{{ intern[0] }}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
